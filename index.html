@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vigne BK - Allocation Insurance for Brooklyn Restaurants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Karla&family=Sora:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Karla', sans-serif;
+      background: #F0EDFF;
+      color: #4C1D95;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Layout and typography */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 2rem 0 3rem;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 2.75rem;
+      max-width: 36rem;
+      margin: 0 auto 1rem;
+      letter-spacing: -0.025em;
+    }
+
+    p.lead {
+      font-weight: 600;
+      font-size: 1.125rem;
+      max-width: 28rem;
+      margin: 0 auto;
+      color: #6938EF;
+    }
+
+    .hero {
+      padding: 4rem 0 5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Form Styles */
+    form {
+      background: white;
+      padding: 2rem 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 36px rgba(20, 184, 166, 0.25);
+      max-width: 420px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #414141;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      border-radius: 12px;
+      border: 2px solid #14B8A6;
+      font-size: 1rem;
+      font-family: inherit;
+      outline-offset: 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus {
+      border-color: #FBBF77;
+    }
+
+    button {
+      background-color: #14B8A6;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.9rem 0;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0e9a8c;
+    }
+
+    /* Confirmation and error messages */
+    .message {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .message.success {
+      color: #14B8A6;
+    }
+
+    .message.error {
+      color: #D33F49;
+    }
+
+    /* Section: Features */
+    .section-features {
+      margin-top: 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 3rem;
+      max-width: 740px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 6px 24px rgba(76, 29, 149, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4C1D95;
+      line-height: 1.35;
+      border: 3px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: #FBBF77;
+      box-shadow: 0 6px 36px rgba(251, 191, 119, 0.3);
+    }
+
+    /* Decorative geometric shapes */
+    .geom-circle {
+      position: absolute;
+      border-radius: 50%;
+      background-color: #FBBF77;
+      width: 100px;
+      height: 100px;
+      opacity: 0.3;
+      top: 20px;
+      left: 10px;
+      z-index: 1;
+      transform: rotate(15deg);
+    }
+
+    .geom-tri {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 50px solid transparent;
+      border-right: 50px solid transparent;
+      border-bottom: 80px solid #14B8A6;
+      opacity: 0.25;
+      bottom: 40px;
+      right: 30px;
+      z-index: 1;
+      transform: rotate(-15deg);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .section-features {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      form {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <script>
+    async function handleSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+
+      const data = {
+        restaurant_name: form.restaurant_name.value.trim(),
+        contact_person: form.contact_person.value.trim(),
+        email: form.email.value.trim(),
+        neighborhood: form.neighborhood.value.trim(),
+      };
+
+      const messageEl = form.querySelector('.message');
+      messageEl.textContent = '';
+      messageEl.className = 'message';
+
+      try {
+        const response = await fetch('https://app.baget.ai/api/public/databases/f4617f84-18bb-454c-99fb-7885e831834b/rows', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data }),
+        });
+
+        if (response.ok) {
+          messageEl.textContent = "Thanks — we'll be in touch soon.";
+          messageEl.classList.add('success');
+          form.reset();
+        } else {
+          const errorData = await response.json();
+          messageEl.textContent = errorData.message || 'Submission failed. Please try again.';
+          messageEl.classList.add('error');
+        }
+      } catch (error) {
+        messageEl.textContent = 'Submission failed. Please try again.';
+        messageEl.classList.add('error');
+      } finally {
+        submitButton.disabled = false;
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="container">
+    <h1>Allocation Insurance for Brooklyn's Most Sought-After Natural Wines</h1>
+    <p class="lead">Secure exclusive access to rare, unicorn natural wine allocations delivered weekly — tailored for Brooklyn restaurant owners.</p>
+  </header>
+
+  <section class="hero container" aria-label="Request access form">
+    <form onsubmit="handleSubmit(event)" novalidate>
+      <label for="restaurant_name">Restaurant Name</label>
+      <input type="text" id="restaurant_name" name="restaurant_name" required autocomplete="organization" placeholder="Your restaurant name" />
+
+      <label for="contact_person">Contact Person</label>
+      <input type="text" id="contact_person" name="contact_person" required autocomplete="name" placeholder="Your name" />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+
+      <label for="neighborhood">Neighborhood</label>
+      <select id="neighborhood" name="neighborhood" required>
+        <option value="" disabled selected>Select your neighborhood</option>
+        <option value="Williamsburg">Williamsburg</option>
+        <option value="Greenpoint">Greenpoint</option>
+        <option value="Bushwick">Bushwick</option>
+        <option value="Clinton Hill">Clinton Hill</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="submit">Request Access</button>
+      <p role="alert" class="message" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="section-features" aria-label="Key benefits">
+    <div class="feature-card" tabindex="0">
+      Guaranteed Access
+      <p>Break free from the chaos of distributor reps with weekly curated allocations of rare natural wines, guaranteed for your restaurant.</p>
+    </div>
+    <div class="feature-card" tabindex="0">
+      Curated Variety
+      <p>Receive micro-allocations — mixed cases of unique unicorn bottles chosen to elevate your wine list without excess inventory.</p>
+    </div>
+    <div class="feature-card" tabindex="0">
+      Sustainable Delivery
+      <p>Experience our climate-controlled electric van delivery, focused on Brooklyn neighborhoods, ensuring freshness and reducing carbon footprint.</p>
+    </div>
+    <div class="feature-card" tabindex="0">
+      Time Savings
+      <p>Cut down hours spent chasing rare wines with a concierge subscription that handles sourcing, negotiations, and delivery logistics for you.</p>
+    </div>
+  </section>
+
+  <div class="geom-circle"></div>
+  <div class="geom-tri"></div>
+</body>
+</html>
